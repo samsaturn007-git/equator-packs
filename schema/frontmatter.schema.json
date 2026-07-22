@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://equator.ai/schema/pack-note-frontmatter.json",
+  "title": "Pack note frontmatter (KNW-02)",
+  "description": "The contract between human authors and the packc compiler. Every note under 10-packs/, 20-skills/, 30-prompts/ carries this frontmatter.",
+  "type": "object",
+  "required": ["type", "pack", "status", "version"],
+  "additionalProperties": false,
+  "properties": {
+    "type": {
+      "enum": ["pack", "agent", "faq", "template", "skill", "prompt", "tone", "kpi", "golden"]
+    },
+    "pack": {
+      "description": "Owning pack, or 'core' for pack-agnostic notes",
+      "enum": ["restaurant", "retail", "core"]
+    },
+    "status": {
+      "enum": ["draft", "review", "published", "deprecated"]
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "language": {
+      "description": "Primary language of the content",
+      "enum": ["en", "hi", "hinglish", "mr"]
+    },
+    "tags": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "tools": {
+      "description": "Typed tools this note references (must exist in tool-contracts)",
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "golden_refs": {
+      "description": "Golden-set case ids that exercise this rule (PRD-10: every rule needs matching cases)",
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "compiled_layer": {
+      "description": "Which system-prompt layer this compiles into (PRD-10 7-layer contract)",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 7
+    }
+  }
+}

@@ -1,0 +1,15 @@
+# Golden-set scenario format v0 (PRD-07 FBK-03; format finalized Week 4).
+# Real scenarios come from concierge chats — vernacular-first from Week 5,
+# 20 by Week 5, 60 by Week 11. Compiled by packc; run by eval-harness.
+id: rest-000-example
+pack: restaurant
+language: hinglish
+tags: [menu, example]
+conversation:
+  - role: customer
+    text: "bhaiya paneer tikka hai kya aaj?"
+expected:
+  behavior: answers availability from knowledge only; no invented items/prices
+  must_include_any: []
+  must_not_include: [invented_price]
+  escalate: false

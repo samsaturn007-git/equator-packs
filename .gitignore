@@ -1,0 +1,9 @@
+# Obsidian per-user state — shared settings ARE committed
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/cache
+.trash/
+.DS_Store
+
+# Compiled bundles are build artifacts (packc output), never committed
+dist/

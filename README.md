@@ -1,12 +1,28 @@
-# equator-packs — the Obsidian vault
+# Equator · Support knowledge packs
 
-The knowledge home of Equator (PRD-04): PRDs, decisions, runbooks, and the
-**industry pack content** that `packc` compiles into versioned bundles the
-agent runtime loads. This vault is authored by humans in Obsidian and
-versioned with git — **no production service ever mounts or reads it**
-(CI asserts this); production consumes compiled `pack@x.y.z` bundles only.
+An Obsidian workspace for designing how a WhatsApp assistant should answer questions for restaurants and retailers. Each industry has its own support persona, response templates and operating metrics. Git keeps those decisions reviewable alongside the product requirements.
 
-## Layout (PRD-04 §2.2)
+## Follow a change through the vault
+
+1. Start with the [restaurant pack](10-packs/restaurant/pack.md) and open its [support persona](10-packs/restaurant/agents/support.md). Compare it with the [retail pack](10-packs/retail/pack.md).
+2. Draft a note in the relevant pack. Check its metadata against the [frontmatter schema](schema/frontmatter.schema.json). The schema validates the metadata separately from the answer text.
+3. Check the [knowledge layer plan](00-company/prds/PRD-04-Knowledge-Layer-Obsidian.md) for the intended build and publication process.
+
+An example FAQ starts with this YAML frontmatter.
+
+```yaml
+---
+type: faq
+pack: restaurant
+status: draft
+version: 0.1.0
+language: en
+---
+```
+
+## Workspace
+
+Open the repository root as a vault in Obsidian or browse the [product plans](00-company/prds/) on GitHub. The authoring conventions use Obsidian Git, Dataview and Templater. Update document versions when requirements change.
 
 | Path | What |
 |---|---|
@@ -18,14 +34,9 @@ versioned with git — **no production service ever mounts or reads it**
 | `30-prompts/` | Core persona + tone presets (`tone/`) |
 | `40-connectors/` | Connector notes & mappings |
 | `50-experiments/` | Prompt/eval experiments |
-| `60-golden/{pack}/` | Golden-set YAML scenarios (PRD-07; compiled by packc) |
-| `schema/frontmatter.schema.json` | THE contract between authors and the compiler |
+| `60-golden/{pack}/` | Golden-set YAML scenarios (PRD-07; planned compiler input) |
+| `schema/frontmatter.schema.json` | Metadata contract between authors and the compiler |
 
-## Conventions
+## Publication model
 
-- Every pack note carries the frontmatter defined in `schema/frontmatter.schema.json`
-  (KNW-02). `packc` (arrives PRD-04 Week 3–4) validates on compile; CI blocks
-  bundles with schema violations.
-- Obsidian plugins: **obsidian-git, Dataview, Templater** — nothing else.
-- Pack bundles version and deploy independently of platform code (PRD-01 §7).
-- Update PRD version headers on every change.
+The design calls for `packc` to validate notes and produce independently versioned `pack@x.y.z` bundles. The [platform](https://github.com/samsaturn007-git/equator-platform) should consume the compiled bundle. The authoring vault stays outside the production runtime. This repository contains drafts, specifications and a schema. The compiler and release gates are planned work.
